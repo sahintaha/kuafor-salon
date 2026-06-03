@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-calendar-plus me-2 text-warning"></i>{{ baslik }}
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Müşteri <span class="text-danger">*</span></label>
+              <select name="musteri_id" class="form-select" required>
+                <option value="">-- Müşteri Seçin --</option>
+                {% for m in musteriler %}
+                  <option value="{{ m.musteri_id }}"
+                    {% if randevu and randevu.musteri_id == m.musteri_id %}selected{% endif %}>
+                    {{ m.ad }} {{ m.soyad }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Çalışan <span class="text-danger">*</span></label>
+              <select name="calisan_id" class="form-select" required>
+                <option value="">-- Çalışan Seçin --</option>
+                {% for c in calisanlar %}
+                  <option value="{{ c.calisan_id }}"
+                    {% if randevu and randevu.calisan_id == c.calisan_id %}selected{% endif %}>
+                    {{ c.ad }} {{ c.soyad }} ({{ c.uzmanlik }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Hizmet <span class="text-danger">*</span></label>
+              <select name="hizmet_id" class="form-select" required>
+                <option value="">-- Hizmet Seçin --</option>
+                {% for h in hizmetler %}
+                  <option value="{{ h.hizmet_id }}"
+                    {% if randevu and randevu.hizmet_id == h.hizmet_id %}selected{% endif %}>
+                    {{ h.hizmet_adi }} ({{ h.sure_dakika }} dk - {{ "%.2f"|format(h.fiyat) }} ₺)
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Randevu Tarihi &amp; Saati <span class="text-danger">*</span></label>
+              <input type="datetime-local" name="randevu_tarihi" class="form-control" required
+                     value="{{ randevu.randevu_tarihi.strftime('%Y-%m-%dT%H:%M') if randevu and randevu.randevu_tarihi else '' }}">
+            </div>
+            {% if randevu %}
+            <div class="col-md-6">
+              <label class="form-label">Durum</label>
+              <select name="durum" class="form-select">
+                <option value="Bekliyor"    {% if randevu.durum == 'Bekliyor' %}selected{% endif %}>Bekliyor</option>
+                <option value="Tamamlandi"  {% if randevu.durum == 'Tamamlandi' %}selected{% endif %}>Tamamlandı</option>
+                <option value="Iptal"       {% if randevu.durum == 'Iptal' %}selected{% endif %}>İptal</option>
+              </select>
+            </div>
+            {% endif %}
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-warning text-dark">
+              <i class="bi bi-check-circle me-1"></i>Kaydet
+            </button>
+            <a href="{{ url_for('randevular') }}" class="btn btn-outline-secondary">İptal</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

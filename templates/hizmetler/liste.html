@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-bold mb-0"><i class="bi bi-list-check me-2 text-info"></i>Hizmetler</h4>
+  <a href="{{ url_for('hizmet_ekle') }}" class="btn btn-info btn-sm text-white">
+    <i class="bi bi-plus-circle me-1"></i>Yeni Hizmet
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th><th>Hizmet Adı</th><th>Kategori</th><th>Süre (dk)</th><th>Fiyat (₺)</th><th>Açıklama</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in hizmetler %}
+          <tr>
+            <td>{{ h.hizmet_id }}</td>
+            <td class="fw-semibold">{{ h.hizmet_adi }}</td>
+            <td><span class="badge bg-light text-dark border">{{ h.kategori }}</span></td>
+            <td>{{ h.sure_dakika }}</td>
+            <td>{{ "%.2f"|format(h.fiyat) }}</td>
+            <td class="text-muted small">{{ h.aciklama or '-' }}</td>
+            <td class="text-end">
+              <a href="{{ url_for('hizmet_duzenle', hizmet_id=h.hizmet_id) }}"
+                 class="btn btn-sm btn-outline-warning me-1">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <form method="post"
+                    action="{{ url_for('hizmet_sil', hizmet_id=h.hizmet_id) }}"
+                    class="d-inline"
+                    onsubmit="return confirm('Bu hizmeti silmek istediğinize emin misiniz?')">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-3">Kayıt bulunamadı.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

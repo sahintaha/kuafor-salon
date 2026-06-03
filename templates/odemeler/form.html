@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-cash-coin me-2 text-danger"></i>{{ baslik }}
+      </div>
+      <div class="card-body">
+        {% if not odeme %}
+        <div class="alert alert-info small">
+          <i class="bi bi-info-circle me-1"></i>
+          Ödeme yapıldığında ilgili randevunun durumu otomatik olarak <strong>Tamamlandı</strong> yapılır.
+          (Trigger: <code>tg_odeme_sonrasi_randevu_tamamla</code>)
+        </div>
+        {% endif %}
+        <form method="post">
+          <div class="row g-3">
+            {% if not odeme %}
+            <div class="col-12">
+              <label class="form-label">Randevu <span class="text-danger">*</span></label>
+              <select name="randevu_id" class="form-select" required>
+                <option value="">-- Bekleyen Randevu Seçin --</option>
+                {% for r in randevular %}
+                  <option value="{{ r.randevu_id }}">
+                    #{{ r.randevu_id }} – {{ r.musteri_adi }} /
+                    {{ r.hizmet_adi }} /
+                    {{ r.randevu_tarihi.strftime('%d.%m.%Y %H:%M') if r.randevu_tarihi else '' }}
+                  </option>
+                {% else %}
+                  <option disabled>Bekleyen randevu yok</option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endif %}
+            <div class="col-md-6">
+              <label class="form-label">Tutar (₺) <span class="text-danger">*</span></label>
+              <input type="number" name="tutar" class="form-control" step="0.01" min="0"
+                     value="{{ odeme.tutar if odeme else '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ödeme Türü <span class="text-danger">*</span></label>
+              <select name="odeme_turu" class="form-select" required>
+                <option value="Nakit"           {% if odeme and odeme.odeme_turu == 'Nakit' %}selected{% endif %}>Nakit</option>
+                <option value="Kredi Karti"     {% if odeme and odeme.odeme_turu == 'Kredi Karti' %}selected{% endif %}>Kredi Kartı</option>
+                <option value="Banka Transferi" {% if odeme and odeme.odeme_turu == 'Banka Transferi' %}selected{% endif %}>Banka Transferi</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Açıklama</label>
+              <textarea name="aciklama" class="form-control" rows="2">{{ odeme.aciklama if odeme else '' }}</textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-check-circle me-1"></i>Kaydet
+            </button>
+            <a href="{{ url_for('odemeler') }}" class="btn btn-outline-secondary">İptal</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

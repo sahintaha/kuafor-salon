@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-list-check me-2 text-info"></i>{{ baslik }}
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label">Hizmet Adı <span class="text-danger">*</span></label>
+              <input type="text" name="hizmet_adi" class="form-control"
+                     value="{{ hizmet.hizmet_adi if hizmet else '' }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Kategori <span class="text-danger">*</span></label>
+              <input type="text" name="kategori" class="form-control"
+                     value="{{ hizmet.kategori if hizmet else '' }}"
+                     list="kategoriler" required>
+              <datalist id="kategoriler">
+                <option value="Saç">
+                <option value="El-Tırnak">
+                <option value="Ayak">
+                <option value="Cilt Bakımı">
+                <option value="Diğer">
+              </datalist>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Süre (dakika) <span class="text-danger">*</span></label>
+              <input type="number" name="sure_dakika" class="form-control" min="1"
+                     value="{{ hizmet.sure_dakika if hizmet else '30' }}" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Fiyat (₺) <span class="text-danger">*</span></label>
+              <input type="number" name="fiyat" class="form-control" step="0.01" min="0"
+                     value="{{ hizmet.fiyat if hizmet else '0' }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Açıklama</label>
+              <textarea name="aciklama" class="form-control" rows="2">{{ hizmet.aciklama if hizmet else '' }}</textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-info text-white">
+              <i class="bi bi-check-circle me-1"></i>Kaydet
+            </button>
+            <a href="{{ url_for('hizmetler') }}" class="btn btn-outline-secondary">İptal</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
